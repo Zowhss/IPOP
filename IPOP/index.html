@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="ca">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPOP Roberto Ruiz Suarez</title>
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1e40af;
+      --secondary: #7c3aed;
+      --bg: #f4f7fb;
+      --card: rgba(255, 255, 255, 0.86);
+      --text: #182033;
+      --muted: #5c667a;
+      --line: rgba(37, 99, 235, 0.16);
+      --shadow: 0 18px 45px rgba(20, 35, 70, 0.12);
+      --radius: 22px;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", Arial, sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(124, 58, 237, .18), transparent 35%),
+        radial-gradient(circle at top right, rgba(37, 99, 235, .18), transparent 35%),
+        var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    a {
+      color: var(--primary);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(37, 99, 235, .12);
+    }
+
+    .nav {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 14px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      font-weight: 800;
+      letter-spacing: .2px;
+      color: var(--primary-dark);
+      white-space: nowrap;
+    }
+
+    .navlinks {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    .navlinks a {
+      color: var(--text);
+      font-size: 14px;
+      padding: 8px 12px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, .07);
+    }
+
+    .navlinks a:hover {
+      background: rgba(37, 99, 235, .14);
+      text-decoration: none;
+    }
+
+    .hero {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 68px 22px 36px;
+      display: grid;
+      grid-template-columns: 1.25fr .75fr;
+      gap: 28px;
+      align-items: stretch;
+    }
+
+    .hero-card,
+    .side-card,
+    section,
+    .subcard {
+      background: var(--card);
+      border: 1px solid rgba(255, 255, 255, .7);
+      box-shadow: var(--shadow);
+      border-radius: var(--radius);
+      backdrop-filter: blur(16px);
+    }
+
+    .hero-card {
+      padding: 42px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::after {
+      content: "";
+      position: absolute;
+      right: -80px;
+      bottom: -90px;
+      width: 260px;
+      height: 260px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, rgba(37, 99, 235, .18), rgba(124, 58, 237, .18));
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 13px;
+      border-radius: 999px;
+      background: rgba(37, 99, 235, .1);
+      color: var(--primary-dark);
+      font-weight: 700;
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: .8px;
+    }
+
+    h1 {
+      font-size: clamp(38px, 7vw, 74px);
+      line-height: .98;
+      margin: 22px 0 14px;
+      letter-spacing: -2.6px;
+    }
+
+    .subtitle {
+      font-size: 20px;
+      color: var(--muted);
+      max-width: 720px;
+      margin: 0;
+    }
+
+    .hero-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-top: 30px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn {
+      display: inline-block;
+      border-radius: 999px;
+      padding: 12px 18px;
+      font-weight: 700;
+      border: 1px solid rgba(37, 99, 235, .24);
+      color: var(--primary-dark);
+      background: rgba(255, 255, 255, .78);
+    }
+
+    .btn.primary {
+      color: white;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      border: none;
+    }
+
+    .side-card {
+      padding: 28px;
+    }
+
+    .profile-list {
+      list-style: none;
+      padding: 0;
+      margin: 18px 0 0;
+      display: grid;
+      gap: 12px;
+    }
+
+    .profile-list li {
+      padding: 12px 14px;
+      border-radius: 16px;
+      background: rgba(37, 99, 235, .065);
+    }
+
+    .profile-list strong {
+      display: block;
+      color: var(--primary-dark);
+      font-size: 13px;
+    }
+
+    main {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 22px 70px;
+      display: grid;
+      gap: 28px;
+    }
+
+    section {
+      padding: 34px;
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      margin-bottom: 20px;
+    }
+
+    .num {
+      width: 42px;
+      height: 42px;
+      display: inline-grid;
+      place-items: center;
+      border-radius: 14px;
+      color: white;
+      font-weight: 900;
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(26px, 3.5vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -.9px;
+    }
+
+    h3 {
+      margin: 28px 0 12px;
+      color: var(--primary-dark);
+      font-size: 22px;
+    }
+
+    h4 {
+      margin: 20px 0 8px;
+      font-size: 17px;
+      color: #26324a;
+    }
+
+    p {
+      margin: 0 0 14px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .grid-3 {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .subcard {
+      padding: 20px;
+      box-shadow: none;
+      border: 1px solid var(--line);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .chip {
+      padding: 9px 12px;
+      border-radius: 999px;
+      background: rgba(124, 58, 237, .09);
+      border: 1px solid rgba(124, 58, 237, .18);
+      font-size: 14px;
+      font-weight: 650;
+    }
+
+    ul.clean {
+      padding-left: 0;
+      list-style: none;
+      display: grid;
+      gap: 10px;
+      margin: 12px 0 0;
+    }
+
+    ul.clean li {
+      position: relative;
+      padding-left: 28px;
+    }
+
+    ul.clean li::before {
+      content: "✓";
+      position: absolute;
+      left: 0;
+      top: 0;
+      color: var(--primary);
+      font-weight: 900;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      overflow: hidden;
+      border-radius: 16px;
+      background: white;
+      margin: 12px 0 20px;
+      box-shadow: 0 10px 26px rgba(20, 35, 70, .06);
+    }
+
+    th,
+    td {
+      text-align: left;
+      vertical-align: top;
+      padding: 14px 16px;
+      border-bottom: 1px solid #e8eef8;
+    }
+
+    th {
+      background: linear-gradient(135deg, rgba(37, 99, 235, .13), rgba(124, 58, 237, .10));
+      color: #1f3261;
+      font-size: 14px;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+    }
+
+    tr:last-child td {
+      border-bottom: 0;
+    }
+
+    .note {
+      padding: 18px 20px;
+      border-radius: 18px;
+      background: linear-gradient(135deg, rgba(37, 99, 235, .10), rgba(124, 58, 237, .10));
+      border: 1px solid rgba(37, 99, 235, .16);
+      margin-top: 16px;
+    }
+
+    .quote {
+      font-size: 18px;
+      font-weight: 700;
+      color: #24304a;
+      padding: 24px;
+      border-left: 5px solid var(--primary);
+      background: rgba(37, 99, 235, .06);
+      border-radius: 16px;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      padding: 28px 20px 44px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        grid-template-columns: 1fr;
+        padding-top: 34px;
+      }
+
+      .grid-2,
+      .grid-3 {
+        grid-template-columns: 1fr;
+      }
+
+      .nav {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .navlinks {
+        justify-content: flex-start;
+      }
+
+      section,
+      .hero-card {
+        padding: 26px;
+      }
+
+      table {
+        display: block;
+        overflow-x: auto;
+        white-space: normal;
+      }
+    }
+
+    @media print {
+
+      .topbar,
+      .hero-actions {
+        display: none;
+      }
+
+      body {
+        background: white;
+      }
+
+      .hero,
+      main {
+        max-width: none;
+        padding: 0;
+      }
+
+      .hero {
+        display: block;
+      }
+
+      .hero-card,
+      .side-card,
+      section,
+      .subcard {
+        box-shadow: none;
+        border: 1px solid #d8e0ee;
+      }
+
+      section {
+        page-break-inside: avoid;
+        margin: 18px 0;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <header class="topbar">
+    <nav class="nav" aria-label="Navegació principal">
+      <div class="brand">IPOP Roberto Ruiz Suarez</div>
+      <div class="navlinks">
+        <a href="#cv">Currículum</a>
+        <a href="#projeccio">Projecció professional</a>
+        <a href="#promocio">Promoció personal</a>
+        <a href="#contacte">Contacte</a>
+      </div>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-card">
+      <span class="eyebrow">Informe Personal d'Orientació Professional</span>
+      <h1>IPOP SMX</h1>
+      <p class="subtitle">Document viu d'orientació professional, acadèmica i personal per al cicle de Sistemes
+        Microinformàtics i Xarxes.</p>
+      <div class="hero-actions">
+        <a class="btn primary" href="#cv">Veure el currículum</a>
+        <a class="btn" href="#projeccio">Objectiu professional</a>
+        <a class="btn" href="mailto:robertoruizsuarez22@gmail.com">Contactar</a>
+      </div>
+    </div>
+    <aside class="side-card" id="contacte">
+      <h3 style="margin-top:0">Dades principals</h3>
+      <ul class="profile-list">
+        <li><strong>Nom</strong> Roberto Ruiz Suarez</li>
+        <li><strong>Cicle</strong> CFGM Sistemes Microinformàtics i Xarxes</li>
+        <li><strong>Centre</strong> IES Sa Palomera, Blanes</li>
+        <li><strong>Correu</strong> <a href="mailto:robertoruizsuarez22@gmail.com">robertoruizsuarez22@gmail.com</a>
+        </li>
+        <li><strong>GitHub</strong> <a href="https://github.com/Zowhss" target="_blank"
+            rel="noopener">github.com/Zowhss</a></li>
+      </ul>
+    </aside>
+  </div>
+
+  <main>
+    <section id="objectiu">
+      <div class="section-title"><span class="num">0</span>
+        <h2>Objectiu del document</h2>
+      </div>
+      <p>Aquest IPOP recull les accions d'orientació professional, acadèmica i personal desenvolupades durant el cicle
+        formatiu de Sistemes Microinformàtics i Xarxes. És un document viu, pensat per actualitzar-se a mesura que
+        evolucionen els estudis, l'experiència laboral i els objectius professionals.</p>
+      <div class="grid-3">
+        <div class="subcard">
+          <h4>Pàgina 1</h4>
+          <p>Currículum vitae competencial en català i anglès.</p>
+        </div>
+        <div class="subcard">
+          <h4>Pàgina 2</h4>
+          <p>Projecció professional i itinerari formatiu.</p>
+        </div>
+        <div class="subcard">
+          <h4>Pàgina 3</h4>
+          <p>Pla de promoció personal i cronograma d'actuació.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="cv">
+      <div class="section-title"><span class="num">1</span>
+        <h2>Currículum vitae competencial</h2>
+      </div>
+      <div class="hero-actions" style="margin-top: 0; margin-bottom: 24px;">
+        <a class="btn primary" href="/RobertoRuizSuarezCV.pdf" target="_blank" rel="noopener">Obrir CV Europass en
+          anglès</a>
+      </div>
+
+      <h3>Perfil professional</h3>
+      <p>Estudiant de Sistemes Microinformàtics i Xarxes amb interès en administració de sistemes, xarxes, bases de
+        dades i suport tècnic. Tinc experiència en manteniment de bases de dades i acompanyament en instal·lacions de
+        xarxa, i busco continuar desenvolupant-me en entorns reals d'empresa, especialment en suport IT, sistemes i
+        ciberseguretat bàsica.</p>
+
+      <div class="grid-2">
+        <div class="subcard">
+          <h3 style="margin-top:0">Dades personals</h3>
+          <table>
+            <tr>
+              <th>Camp</th>
+              <th>Informació</th>
+            </tr>
+            <tr>
+              <td>Nom</td>
+              <td>Roberto Ruiz Suarez</td>
+            </tr>
+            <tr>
+              <td>Data de naixement</td>
+              <td>21/02/2006</td>
+            </tr>
+            <tr>
+              <td>Telèfon</td>
+              <td>+34 601 988 772</td>
+            </tr>
+            <tr>
+              <td>Correu</td>
+              <td><a href="mailto:robertoruizsuarez22@gmail.com">robertoruizsuarez22@gmail.com</a></td>
+            </tr>
+            <tr>
+              <td>Ubicació</td>
+              <td>Blanes, Catalunya</td>
+            </tr>
+          </table>
+        </div>
+        <div class="subcard">
+          <h3 style="margin-top:0">Idiomes</h3>
+          <table>
+            <tr>
+              <th>Idioma</th>
+              <th>Nivell</th>
+            </tr>
+            <tr>
+              <td>Castellà</td>
+              <td>Llengua materna</td>
+            </tr>
+            <tr>
+              <td>Català</td>
+              <td>Llengua materna</td>
+            </tr>
+            <tr>
+              <td>Anglès</td>
+              <td>B2 comprensió, B1-B2 expressió oral, B2 escriptura</td>
+            </tr>
+          </table>
+        </div>
+      </div>
+
+      <h3>Formació acadèmica</h3>
+      <table>
+        <tr>
+          <th>Període</th>
+          <th>Estudis</th>
+          <th>Centre</th>
+        </tr>
+        <tr>
+          <td>2024 - actualitat</td>
+          <td>CFGM Sistemes Microinformàtics i Xarxes</td>
+          <td>IES Sa Palomera, Blanes</td>
+        </tr>
+        <tr>
+          <td>2023 - 2024</td>
+          <td>Formació Professional Bàsica d'Informàtica d'Oficina</td>
+          <td>IES Sa Palomera, Blanes</td>
+        </tr>
+      </table>
+
+      <h3>Experiència laboral</h3>
+      <table>
+        <tr>
+          <th>Període</th>
+          <th>Lloc / empresa</th>
+          <th>Tasques principals</th>
+        </tr>
+        <tr>
+          <td>01/06/2025 - 10/09/2025</td>
+          <td>Database Tecnic - Water World, Lloret de Mar</td>
+          <td>Manteniment de bases de dades i suport guiat en instal·lacions de xarxa.</td>
+        </tr>
+      </table>
+
+      <h3>Competències tècniques</h3>
+      <div class="chips">
+        <span class="chip">Windows i Linux</span>
+        <span class="chip">Windows Server</span>
+        <span class="chip">DHCP</span>
+        <span class="chip">DNS</span>
+        <span class="chip">FTP/SFTP</span>
+        <span class="chip">Servidor web</span>
+        <span class="chip">Carpetes compartides</span>
+        <span class="chip">Xarxes locals</span>
+        <span class="chip">Bases de dades</span>
+        <span class="chip">Microsoft Office</span>
+        <span class="chip">Python</span>
+        <span class="chip">C#</span>
+        <span class="chip">JavaScript / React.js</span>
+        <span class="chip">Còpies de seguretat</span>
+        <span class="chip">Firewall i permisos</span>
+      </div>
+
+      <h3>Competències transversals</h3>
+      <ul class="clean">
+        <li>Capacitat d'aprenentatge pràctic: aprenc millor construint, provant i resolent incidències reals.</li>
+        <li>Resolució de problemes: soc capaç d'analitzar errors, provar solucions i documentar el procés.</li>
+        <li>Responsabilitat i constància: m'implico en els projectes fins a deixar-los funcionals i ben presentats.</li>
+        <li>Comunicació: puc explicar conceptes tècnics de manera senzilla a persones amb menys experiència.</li>
+        <li>Treball en equip: sé coordinar-me amb companys i repartir tasques segons les habilitats de cada persona.
+        </li>
+        <li>Adaptabilitat: em puc adaptar a entorns nous, eines diferents i ritmes de treball exigents.</li>
+      </ul>
+
+      <h3>Què em diferencia d'altres candidats?</h3>
+      <div class="note">Em diferencia el fet de combinar interès tècnic amb capacitat per explicar i ajudar altres
+        persones. No només busco que un servei funcioni, sinó entendre el motiu de cada configuració i deixar evidències
+        clares del treball realitzat. A més, tinc una base pràctica en xarxes, servidors, bases de dades i programació,
+        cosa que em permet adaptar-me a diferents tasques dins d'un departament IT.</div>
+
+      <h3>Competence-based CV - English version</h3>
+      <p><strong>Professional profile:</strong> Microcomputer Systems and Networks student interested in system
+        administration, networking, databases and technical support. I have experience in database maintenance and
+        guided network installation mentoring. My goal is to keep improving in real business environments, especially in
+        IT support, systems and basic cybersecurity.</p>
+      <table>
+        <tr>
+          <th>Section</th>
+          <th>Information</th>
+        </tr>
+        <tr>
+          <td>Education</td>
+          <td>Intermediate Vocational Education and Training - Microcomputer Systems and Networks, IES Sa Palomera,
+            Blanes. 2024 - present.</td>
+        </tr>
+        <tr>
+          <td>Previous education</td>
+          <td>Basic Vocational Education and Training - Office Computer Science, IES Sa Palomera, Blanes. 2023 - 2024.
+          </td>
+        </tr>
+        <tr>
+          <td>Work experience</td>
+          <td>Database Tecnic at Water World, Lloret de Mar. Database maintenance and guided network installation
+            mentoring. 01/06/2025 - 10/09/2025.</td>
+        </tr>
+        <tr>
+          <td>Languages</td>
+          <td>Spanish and Catalan as mother tongues. English: B2 understanding, B1-B2 speaking, B2 writing.</td>
+        </tr>
+        <tr>
+          <td>Technical skills</td>
+          <td>Windows and Linux basics, networking services, databases, Microsoft Office, Google Drive, Python, C#,
+            JavaScript and React.js.</td>
+        </tr>
+        <tr>
+          <td>Soft skills</td>
+          <td>Problem solving, teamwork, communication, adaptability, responsibility and practical learning.</td>
+        </tr>
+      </table>
+    </section>
+
+    <section id="projeccio">
+      <div class="section-title"><span class="num">2</span>
+        <h2>Projecció professional</h2>
+      </div>
+
+      <h3>Especialització professional</h3>
+      <div class="quote">Tècnic de sistemes microinformàtics i xarxes / Administrador de sistemes junior</div>
+      <p style="margin-top:16px">Aquesta especialització encaixa amb el cicle SMX perquè combina suport tècnic,
+        instal·lació i manteniment d'equips, configuració de serveis de xarxa, gestió d'usuaris i resolució
+        d'incidències. A mig termini, vull orientar aquesta base cap a ciberseguretat, administració de servidors i
+        automatització de tasques.</p>
+
+      <h3>Tasques principals del lloc de treball</h3>
+      <ul class="clean">
+        <li>Instal·lar, configurar i mantenir equips informàtics, perifèrics i sistemes operatius.</li>
+        <li>Configurar xarxes locals, adreçament IP, routers, switches, punts Wi-Fi i cablejat estructurat.</li>
+        <li>Administrar serveis bàsics: DHCP, DNS, FTP, web, compartició de fitxers, còpies de seguretat i accés remot.
+        </li>
+        <li>Gestionar usuaris, permisos i recursos compartits en entorns Windows Server i Linux.</li>
+        <li>Atendre incidències d'usuaris i documentar les solucions aplicades.</li>
+        <li>Aplicar mesures bàsiques de seguretat: tallafocs, actualitzacions, contrasenyes, permisos i backup.</li>
+      </ul>
+
+      <h3>Competències necessàries</h3>
+      <table>
+        <tr>
+          <th>Àrea</th>
+          <th>Competències</th>
+        </tr>
+        <tr>
+          <td>Sistemes operatius</td>
+          <td>Windows, Windows Server i Linux a nivell d'administració bàsica.</td>
+        </tr>
+        <tr>
+          <td>Xarxes</td>
+          <td>TCP/IP, DNS, DHCP, NAT, VLANs bàsiques, cablejat i diagnòstic de connectivitat.</td>
+        </tr>
+        <tr>
+          <td>Serveis</td>
+          <td>Servidor web, FTP/SFTP, Samba, Active Directory, còpies de seguretat i monitoratge bàsic.</td>
+        </tr>
+        <tr>
+          <td>Seguretat</td>
+          <td>Firewall, permisos, actualitzacions, bones pràctiques, còpies i resposta inicial a incidències.</td>
+        </tr>
+        <tr>
+          <td>Atenció a l'usuari</td>
+          <td>Escoltar el problema, fer preguntes útils, explicar la solució i documentar-la.</td>
+        </tr>
+      </table>
+
+      <h3>Empreses i llocs de treball relacionats</h3>
+      <p>Els llocs de treball relacionats apareixen sobretot en empreses de serveis informàtics, departaments IT
+        interns, hotels, càmpings, comerços grans, centres educatius, ajuntaments, empreses de manteniment, proveïdors
+        de telecomunicacions i PIMES que necessiten suport tècnic continu.</p>
+      <div class="grid-2">
+        <div class="subcard">
+          <h4>Característiques de les empreses</h4>
+          <ul class="clean">
+            <li>Necessiten rapidesa perquè una incidència pot aturar l'activitat.</li>
+            <li>Treballen amb equips, xarxes, servidors, impressores i programari de gestió.</li>
+            <li>Valoren perfils polivalents: hardware, software, xarxes i atenció a l'usuari.</li>
+            <li>Requereixen documentació clara, inventari i control de permisos.</li>
+          </ul>
+        </div>
+        <div class="subcard">
+          <h4>Exemples d'entorns de la zona</h4>
+          <ul class="clean">
+            <li>Empreses de manteniment informàtic i suport tècnic de Blanes i Girona.</li>
+            <li>Proveïdors IT amb serveis de xarxes, servidors, virtualització i firewalls.</li>
+            <li>PIMES que necessiten suport diari, ciberseguretat, servidors i xarxes.</li>
+            <li>Empreses turístiques de Lloret de Mar i Blanes amb infraestructura pròpia.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>Itinerari formatiu</h3>
+      <table>
+        <tr>
+          <th>Termini</th>
+          <th>Acció formativa</th>
+        </tr>
+        <tr>
+          <td>Curt termini</td>
+          <td>Finalitzar el CFGM SMX amb bon projecte final i tenir un portafolis amb pràctiques reals de xarxes,
+            servidors i seguretat bàsica.</td>
+        </tr>
+        <tr>
+          <td>Curt termini</td>
+          <td>Millorar l'anglès tècnic per llegir documentació, manuals i guies de configuració.</td>
+        </tr>
+        <tr>
+          <td>Mitjà termini</td>
+          <td>Accedir a un CFGS relacionat amb informàtica, preferiblement ASIX o DAW si vull reforçar programació.</td>
+        </tr>
+        <tr>
+          <td>Mitjà termini</td>
+          <td>Fer certificacions o cursos curts: Cisco Networking Basics/CCNA inicial, Linux Essentials, Microsoft
+            Learn, ciberseguretat bàsica i virtualització.</td>
+        </tr>
+        <tr>
+          <td>Llarg termini</td>
+          <td>Especialitzar-me en administració de sistemes, cloud, ciberseguretat o DevOps junior, segons l'experiència
+            laboral que vagi adquirint.</td>
+        </tr>
+      </table>
+
+      <h3>Objectiu professional SMART</h3>
+      <div class="note">En els pròxims 12 mesos vull acabar el cicle SMX, publicar un portafolis amb projectes de xarxes
+        i servidors, millorar el meu CV en català i anglès, i enviar candidatures a empreses de suport IT, manteniment
+        informàtic o pràctiques relacionades amb sistemes. L'objectiu és aconseguir una primera experiència estable com
+        a tècnic IT junior o continuar formant-me en un grau superior.</div>
+    </section>
+
+    <section id="promocio">
+      <div class="section-title"><span class="num">3</span>
+        <h2>Pla de promoció personal</h2>
+      </div>
+
+      <h3>Estratègies per difondre el currículum i trobar ocupació</h3>
+      <ul class="clean">
+        <li>Crear un Google Sites anomenat “IPOP Roberto Ruiz” amb les tres pàgines demanades i el currículum
+          actualitzat.</li>
+        <li>Preparar dues versions del CV: una en català i una en anglès, adaptades a llocs de suport IT i sistemes.
+        </li>
+        <li>Actualitzar el perfil de GitHub amb projectes ordenats: scripts, pràctiques de xarxes, documentació de
+          servidors i exercicis de programació.</li>
+        <li>Crear o actualitzar LinkedIn amb una descripció clara: estudiant SMX, suport IT, xarxes, sistemes i bases de
+          dades.</li>
+        <li>Enviar candidatures a empreses de manteniment informàtic, suport tècnic, hotels/càmpings amb departament IT
+          i PIMES de Blanes, Lloret, Girona i Barcelona.</li>
+        <li>Fer una llista d'empreses objectiu i adaptar el correu de presentació segons el tipus de lloc.</li>
+        <li>Preparar una explicació breu dels projectes realitzats durant el cicle per defensar-los en entrevistes.</li>
+        <li>Demanar feedback a professors o professionals sobre el CV, el Sites i el portafolis.</li>
+      </ul>
+
+      <h3>Missatge professional breu</h3>
+      <div class="quote">Soc estudiant de Sistemes Microinformàtics i Xarxes amb interès en suport IT, administració de
+        sistemes i xarxes. Tinc experiència en manteniment de bases de dades i en suport guiat d'instal·lacions de
+        xarxa. Busco una oportunitat per continuar aprenent en un entorn real, aportant responsabilitat, capacitat de
+        resolució i ganes de créixer professionalment.</div>
+
+      <h3>Pla d'actuació i cronograma</h3>
+      <table>
+        <tr>
+          <th>Quan</th>
+          <th>Tasques</th>
+          <th>Resultat esperat</th>
+        </tr>
+        <tr>
+          <td>Setmana 1</td>
+          <td>Revisar i corregir el CV en català i anglès.</td>
+          <td>CV final preparat per enviar.</td>
+        </tr>
+        <tr>
+          <td>Setmana 1</td>
+          <td>Crear l'estructura del Google Sites amb les tres pàgines de l'IPOP.</td>
+          <td>Sites creat i ordenat.</td>
+        </tr>
+        <tr>
+          <td>Setmana 2</td>
+          <td>Afegir el currículum competencial, la projecció professional i el pla de promoció.</td>
+          <td>IPOP complet i publicat.</td>
+        </tr>
+        <tr>
+          <td>Setmana 2</td>
+          <td>Actualitzar GitHub amb projectes i descripcions curtes.</td>
+          <td>Portafolis tècnic visible.</td>
+        </tr>
+        <tr>
+          <td>Setmana 3</td>
+          <td>Crear o millorar LinkedIn i afegir formació, experiència i competències.</td>
+          <td>Perfil professional actiu.</td>
+        </tr>
+        <tr>
+          <td>Setmana 3</td>
+          <td>Fer llista de 15-20 empreses objectiu de Blanes, Lloret, Girona i Barcelona.</td>
+          <td>Base de dades d'empreses preparada.</td>
+        </tr>
+        <tr>
+          <td>Setmana 4</td>
+          <td>Enviar candidatures personalitzades i fer seguiment.</td>
+          <td>Primeres candidatures enviades.</td>
+        </tr>
+        <tr>
+          <td>Cada mes</td>
+          <td>Actualitzar el Sites amb noves pràctiques, certificats o experiències.</td>
+          <td>IPOP viu i actualitzat.</td>
+        </tr>
+      </table>
+
+      <h3>Indicadors de seguiment</h3>
+      <div class="chips">
+        <span class="chip">CV revisat</span>
+        <span class="chip">Sites publicat</span>
+        <span class="chip">GitHub ordenat</span>
+        <span class="chip">Perfil professional actualitzat</span>
+        <span class="chip">Candidatures mensuals</span>
+        <span class="chip">Respostes i entrevistes</span>
+        <span class="chip">Cursos i certificats</span>
+      </div>
+
+      <h3>Carta de presentació curta</h3>
+      <div class="subcard">
+        <p>Benvolguts/des,</p>
+        <p>Em dic Roberto Ruiz Suarez i actualment estic estudiant el CFGM de Sistemes Microinformàtics i Xarxes a l'IES
+          Sa Palomera. M'interessa iniciar-me professionalment en l'àmbit del suport IT, les xarxes i l'administració de
+          sistemes. Durant la meva formació he treballat amb serveis com DHCP, DNS, FTP, servidors web, compartició de
+          fitxers, bases de dades i configuració de xarxes.</p>
+        <p>Considero que puc aportar responsabilitat, capacitat d'aprenentatge i una actitud pràctica per resoldre
+          incidències. M'agradaria tenir l'oportunitat de continuar aprenent en un entorn professional i contribuir al
+          bon funcionament dels sistemes informàtics de l'empresa.</p>
+        <p>Atentament,<br><strong>Roberto Ruiz Suarez</strong></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>IPOP SMX · Roberto Ruiz Suarez · IES Sa Palomera</p>
+  </footer>
+</body>
+
+</html>
